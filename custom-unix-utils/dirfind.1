@@ -1,0 +1,24 @@
+.TH DIRFIND 1 "July 2026" "1.0" "dirfind manual"
+.SH NAME
+dirfind \- directory-wide pattern search utility
+.SH SYNOPSIS
+.B dirfind
+\fIPATTERN\fR [\fIDIRECTORY\fR]
+.SH DESCRIPTION
+.B dirfind
+scans regular files inside a specified directory using low-level system calls (opendir, readdir, open, read, stat).
+It inspects file content character-by-character and outputs only the filenames that contain the specified \fIPATTERN\fR.
+.SH OPTIONS
+.TP
+.I PATTERN
+The string pattern to search within files.
+.TP
+.I DIRECTORY
+(Optional) Directory path to scan. Defaults to current directory (\&.) if omitted.
+.SH EXAMPLES
+.B dirfind ssn .
+.RS
+Scans current directory for files containing "ssn" and displays matching filenames.
+.RE
+.SH AUTHOR
+Written by T Sarbesh Karthik.
